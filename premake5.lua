@@ -283,7 +283,7 @@ resincludedirs {"$(ProjectDir)src"}
 dependencies.imports()
 
 project "client"
-kind "ConsoleApp"
+kind "WindowedApp"
 language "C++"
 
 targetname "h1-mod"

@@ -3,13 +3,11 @@
 
 #include "console.hpp"
 #include "fastfiles.hpp"
-#include "dvars.hpp"
 #include "scheduler.hpp"
 #include "updater.hpp"
 #include "version.hpp"
 
 #include "game/game.hpp"
-#include "game/dvars.hpp"
 #include "game/ui_scripting/execution.hpp"
 
 #include <utils/concurrency.hpp>
@@ -36,7 +34,6 @@ namespace updater
 {
 	namespace
 	{
-		game::dvar_t* cl_auto_update;
 		bool has_tried_update = false;
 
 		struct status
@@ -355,11 +352,7 @@ namespace updater
 
 	bool auto_updates_enabled()
 	{
-#ifdef _DEBUG
 		return false;
-#else
-		return cl_auto_update->current.enabled;
-#endif
 	}
 
 	bool is_update_check_done()
@@ -629,8 +622,6 @@ namespace updater
 		void post_unpack() override
 		{
 			delete_old_file();
-			cl_auto_update = dvars::register_bool("cg_auto_update", true, game::DVAR_FLAG_SAVED, 
-				"Automatically check for updates");
 		}
 	};
 }
